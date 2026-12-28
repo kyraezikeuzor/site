@@ -65,7 +65,7 @@ UPLOAD_EXTERNALS_NOT_ON_CLOUDINARY=0
 3. The database ID is the long string between the workspace name and the `?` in the URL
    - Example: `https://www.notion.so/workspace/DATABASE_ID?v=...`
    - Copy `DATABASE_ID` and use it as `NOTION_DB_ID`
-4. Do the same for the Projects and Writing databases, as `NOTION_PROJECTS_DB_ID` and `NOTION_WRITING_DB_ID`. A row shows on the site only when its Share box is checked.
+4. Do the same for the Projects and Writing databases, as `NOTION_PROJECTS_DB_ID` and `NOTION_WRITING_DB_ID`. A row shows on the site only when its Share box is checked. In Projects, the Slug column sets the page address (`/projects/<slug>`); if it is empty, the name up to any colon is used.
 
 #### Getting Your Cloudinary URL
 

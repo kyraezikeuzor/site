@@ -8,6 +8,7 @@ import {
 export interface PortfolioPage {
   id: string;
   name?: string;
+  slug?: string;
   desc?: ParsedRichText[] | string;
   group?: string;
   type?: string;
@@ -48,6 +49,7 @@ export interface PortfolioDatabase {
   projects: {
     id: string;
     name: string;
+    slug: string;
     desc: ParsedRichText[];
     link: string;
     startDate: string;
@@ -184,6 +186,10 @@ export type NotionDatabaseProperties = {
   Share: Extract<
     PageObjectResponse['properties'][string],
     { type: 'checkbox' }
+  >;
+  Slug: Extract<
+    PageObjectResponse['properties'][string],
+    { type: 'rich_text' }
   >;
   Venue: Extract<
     PageObjectResponse['properties'][string],

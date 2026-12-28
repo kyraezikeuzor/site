@@ -5,7 +5,6 @@ import { sentenceBlockParser } from '@/components/ui/parser';
 import {
   cloudinaryImageUrl,
   formatFullTimespanFromDate,
-  toSlug,
 } from '@/lib/utils';
 import { typography } from '@/lib/typography';
 import { CircleArrowOutUpRight } from 'lucide-react';
@@ -27,7 +26,7 @@ export default async function ProjectPage({
 }) {
   const portfolio = await getPortfolioData();
   const project = portfolio.projects.find(
-    (item) => toSlug(item.name) === params.slug
+    (item) => item.slug === params.slug
   );
 
   if (!project) {

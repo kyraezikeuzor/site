@@ -9,7 +9,7 @@ import {
   ParsedRichText,
 } from '@/types';
 import Logger from '@/lib/logger';
-import { requireEnv } from '@/lib/utils';
+import { requireEnv, splitProjectName, toSlug } from '@/lib/utils';
 import type {
   PageObjectResponse,
   PartialPageObjectResponse,
@@ -74,6 +74,7 @@ export class Portfolio {
     return {
       id: page.id,
       name: properties.Name?.title[0]?.plain_text || '',
+      slug: properties.Slug?.rich_text.map((line) => line.plain_text).join(''),
       desc: properties.Description?.rich_text.map((line) => ({
         text: line.plain_text,
         link: line.href ? { url: line.href } : null,
@@ -107,6 +108,8 @@ export class Portfolio {
       const parsedPage = {
         id: page.id,
         name: page.name || '',
+        // The Slug column, or the name up to any colon when it is empty
+        slug: toSlug(page.slug || splitProjectName(page.name || '').short),
         desc: page.desc || [],
         group: page.group || '',
         link: page.link || '',
@@ -158,6 +161,7 @@ export class Portfolio {
           this.data.projects.push({
             id: parsedPage.id,
             name: parsedPage.name,
+            slug: parsedPage.slug,
             desc: parsedPage.desc as ParsedRichText[],
             link: parsedPage.link,
             startDate: parsedPage.startDate,
@@ -296,7 +300,7 @@ const loadPortfolioData = async () => {
 // prevents project navigation and concurrent builds from issuing a fresh full
 // database query for every layout, page, and metadata render.
 const loadCachedPortfolioData = process.env.NEXT_RUNTIME
-  ? unstable_cache(loadPortfolioData, ['portfolio-data'], {
+  ? unstable_cache(loadPortfolioData, ['portfolio-data-v2'], {
       revalidate: 60,
       tags: ['portfolio'],
     })

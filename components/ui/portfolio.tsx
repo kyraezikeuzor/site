@@ -16,7 +16,6 @@ import {
   cloudinaryImageUrl,
   formatTimespanFromDate,
   formatYearFromDate,
-  toSlug,
 } from '@/lib/utils';
 import { PortfolioDatabase } from '@/types';
 
@@ -205,7 +204,7 @@ function Projects({
           return (
             <Link
               key={item.id}
-              href={`/projects/${toSlug(item.name)}`}
+              href={`/projects/${item.slug}`}
               className="group flex w-full overflow-hidden rounded-[13px] border border-[color:var(--border-card)] bg-[color:var(--surface-card)] transition-colors duration-150 hover:border-[color:var(--border-strong)] hover:bg-[color:var(--surface-secondary)]"
             >
               {coverImage ? (

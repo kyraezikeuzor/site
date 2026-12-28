@@ -14,6 +14,13 @@ export function toSlug(text: string) {
     .replace(/-+/g, '-');
 }
 
+// "MINGLE: Microbial Interaction..." is the project MINGLE with a longer name
+// after the colon.
+export function splitProjectName(name: string) {
+  const [short, ...rest] = name.split(':');
+  return { short: short.trim(), expansion: rest.join(':').trim() };
+}
+
 export function formatTimespanFromDate(startDate: string, endDate: string) {
   const startYear = formatYearFromDate(startDate);
   const endYear = formatYearFromDate(endDate);
